@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wszystko czego NIE musisz wiedzieć o wyborach 2023</title>
+<meta name="description" content="Ciekawostki z wyników wyborów do Sejmu 2023: odrzucone jedynki, najwięksi zwycięzcy, symulacje d'Hondta i entropia list.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='8' fill='%23fff'/><rect y='8' width='16' height='8' fill='%23dc143c'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,650&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <div class="topline">
+      <span class="eyebrow" data-i18n-html="eyebrow"></span>
+      <a class="lang" id="lang-switch" href="?lang=en"></a>
+    </div>
+    <h1 id="page-header"></h1>
+    <p class="dek" id="dek"></p>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="articles">
+  <div class="wrap" role="tablist" id="tabs"></div>
+</nav>
+
+<main class="wrap" id="main" aria-live="polite">
+  <p class="loading">…</p>
+</main>
+
+<section class="wrap cloud">
+  <figure>
+    <img src="name_cloud.png" alt="" width="1200" height="600" loading="lazy">
+    <figcaption id="cloud-caption"></figcaption>
+  </figure>
+</section>
+
+<footer class="foot">
+  <div class="wrap" id="footer"></div>
+</footer>
+
+<script src="plotly-basic.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

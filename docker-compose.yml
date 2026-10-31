@@ -1,47 +1,14 @@
-secrets:
-  fly_token:
-    file: ./flyio_token_gateway.txt
-
+# Static version (2026-10-31): no Streamlit, no Fly.io. build_static.py precomputes static/data.json from the
+# PKW spreadsheet; nginx serves static/. The old Fly.io gateway setup is kept in docker-compose.flyio.yml.
 services:
-  suspender:
-    image: alpine:3.19
-    command: ["sh", "/suspender.sh"]
+  web:
+    image: nginx:1.31.3-alpine
     volumes:
-      - ./suspender.sh:/suspender.sh:ro
-      - ./notify.sh:/notify.sh:ro
-      - ./activity:/activity
-    secrets:
-      - fly_token
-    environment:
-      - FLY_APP_NAME=wybory-jan-czechowski-com
-      - MOST_RECENT_CALL_CHECK_FREQUENCY_S=10
-      - MOST_RECENT_CALL_MAX_AGE_S=300
-      - MACHINES_STATE_MAX_AGE_S=900
-      - MACHINE_STARTED_MAX_NOTIFY_S=1800
-      - NTFY_TOPIC=${NTFY_TOPIC}
-      - NTFY_EMAIL=${NTFY_EMAIL}
-    restart: unless-stopped
-
-  gateway:
-    image: nginx:1.31.0-alpine
-    entrypoint: ["sh", "/entrypoint.sh"]
-    devices:
-      - /dev/net/tun:/dev/net/tun
-    cap_add:
-      - NET_RAW
-      - NET_ADMIN
-    volumes:
-      - ./entrypoint.gateway.sh:/entrypoint.sh:ro
-      - ./gateway.conf:/etc/wireguard/gateway.conf:ro
-      - ./nginx-gateway.conf:/etc/nginx/templates/default.conf:ro
-      - ./activity/:/activity
-    environment:
-      VIRTUAL_HOST: wybory.janczechowski.com
-      VIRTUAL_PORT: "80"
-      LETSENCRYPT_HOST: wybory.janczechowski.com
+      - ./static:/usr/share/nginx/html:ro
+      - ./nginx-static.conf:/etc/nginx/conf.d/default.conf:ro
     networks:
       - nginx-proxy
-    restart: unless-stopped
+    restart: always
 
 networks:
   nginx-proxy:
