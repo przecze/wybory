@@ -2,7 +2,7 @@
 # PKW spreadsheet; nginx serves static/. The old Fly.io gateway setup is kept in docker-compose.flyio.yml.
 services:
   web:
-    image: nginx:1.31.9-alpine
+    image: nginx:1.31.11-alpine
     volumes:
       - ./static:/usr/share/nginx/html:ro
       - ./nginx-static.conf:/etc/nginx/conf.d/default.conf:ro
